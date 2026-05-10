@@ -32,7 +32,7 @@ public:
         fflush(stdout);
     }
     ~Test() {
-        if (std::uncaught_exception()) {
+        if (std::uncaught_exceptions()) {
             fail();
             printf("  due to uncaught exception.\n");
         }

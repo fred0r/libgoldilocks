@@ -60,7 +60,7 @@ public:
    inline const T* address(const T& r) const GOLDILOCKS_NOEXCEPT { return &r; }
    inline T* allocate (
        size_type cnt,
-       typename std::allocator<void>::const_pointer = 0
+        const void* = 0
     ) /*throw(std::bad_alloc)*/;
    inline void deallocate(T* p, size_t size) GOLDILOCKS_NOEXCEPT;
    inline size_t max_size() const GOLDILOCKS_NOEXCEPT { return std::numeric_limits<size_t>::max() / sizeof(T); }
@@ -463,7 +463,7 @@ protected:
 template<typename T, size_t alignment>
 T* SanitizingAllocator<T,alignment>::allocate (
     size_type cnt, 
-    typename std::allocator<void>::const_pointer
+    const void*
 ) /*throw(std::bad_alloc)*/ { 
     void *v;
     int ret = 0;
